@@ -524,8 +524,12 @@ int main(int argc, char *argv[])
     const bool vulkanRenderer = (g_graphicsApi == QLatin1String("Vulkan"));
     QString gpuMode = QString::fromLocal8Bit(qgetenv("NANOBROWSER_CHROMIUM_GPU"));
     if (gpuMode != QLatin1String("full") && gpuMode != QLatin1String("raster")
-            && gpuMode != QLatin1String("off"))
-        gpuMode = vulkanRenderer ? QStringLiteral("raster") : QStringLiteral("full");
+            && gpuMode != QLatin1String("off")) {
+        if (QStringLiteral(NANOBROWSER_DEFAULT_CHROMIUM_GPU) != QLatin1String("auto"))
+            gpuMode = QStringLiteral(NANOBROWSER_DEFAULT_CHROMIUM_GPU);
+        else
+            gpuMode = vulkanRenderer ? QStringLiteral("raster") : QStringLiteral("full");
+    }
 
     QByteArray extraFlags = "--enable-unsafe-swiftshader --ignore-gpu-blocklist "
                             // Work that only costs time on a board with two

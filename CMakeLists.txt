@@ -25,6 +25,16 @@ if(NOT NANOBROWSER_DEFAULT_RENDERER MATCHES "^(auto|opengl|vulkan)$")
     message(FATAL_ERROR "NANOBROWSER_DEFAULT_RENDERER must be auto, opengl or vulkan")
 endif()
 
+# How far Chromium may use its GPU when NANOBROWSER_CHROMIUM_GPU says nothing.
+#   auto   - the rule above: the mode follows the Qt Quick backend
+#   full / raster / off - fixed by whoever configures, for a board whose Chromium
+#            cannot get the GL context the mode needs
+set(NANOBROWSER_DEFAULT_CHROMIUM_GPU "auto" CACHE STRING
+    "Default Chromium GPU mode: auto, full, raster or off")
+if(NOT NANOBROWSER_DEFAULT_CHROMIUM_GPU MATCHES "^(auto|full|raster|off)$")
+    message(FATAL_ERROR "NANOBROWSER_DEFAULT_CHROMIUM_GPU must be auto, full, raster or off")
+endif()
+
 
 qt_add_executable(NanoBrowser
     src/main.cpp
@@ -50,4 +60,5 @@ target_link_libraries(NanoBrowser PRIVATE Qt6::Quick Qt6::WebEngineQuick Qt6::We
 target_compile_definitions(NanoBrowser PRIVATE
     NANOBROWSER_VERSION="${PROJECT_VERSION}"
     NANOBROWSER_DEFAULT_RENDERER="${NANOBROWSER_DEFAULT_RENDERER}"
+    NANOBROWSER_DEFAULT_CHROMIUM_GPU="${NANOBROWSER_DEFAULT_CHROMIUM_GPU}"
 )

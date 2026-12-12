@@ -97,7 +97,7 @@ Without `--page` the browser opens DuckDuckGo.
 | variable | effect |
 | --- | --- |
 | `NANOBROWSER_RENDERER=opengl\|vulkan` | force the Qt Quick backend for this run |
-| `NANOBROWSER_CHROMIUM_GPU=full\|raster\|off` | how far Chromium may use the GPU (default `full`: GPU rasterisation + zero copy) |
+| `NANOBROWSER_CHROMIUM_GPU=full\|raster\|off` | how far Chromium may use the GPU; the default is the rule in `src/main.cpp` (follow the renderer) unless `-DNANOBROWSER_DEFAULT_CHROMIUM_GPU=` says otherwise, which is how a board whose Chromium cannot get an EGL display is built (`off`) |
 | `NANOBROWSER_EXTRA_FLAGS="..."` | append Chromium switches, e.g. to try a flag without a rebuild |
 | `NANOBROWSER_TIMING=1` | print page load timings (see below) |
 | `NANOBROWSER_EXIT_AFTER=n` | close after `n` seconds, through the same path as the X button |
